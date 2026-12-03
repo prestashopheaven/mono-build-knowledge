@@ -2,6 +2,11 @@
 
 All packages of this monorepo share one version. Per package details: its own `CHANGELOG.md`.
 
+## 1.1.3
+
+- `build-pitfalls`: three pitfalls from the Blog Transcreator 1.0.0 run (Language::delete() and the mails of every
+  module, the online validator and classes of paid modules, PrestaBlog/ETS Blog not on PrestaShop 9.2).
+
 ## 1.1.2
 
 - `build-pitfalls`: two pitfalls from the Bing IndexNow 1.0.0 run (Git Bash path conversion for `ps-module layout`,

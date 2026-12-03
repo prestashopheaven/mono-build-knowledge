@@ -38,5 +38,17 @@
     {
         "area": "prestashop 8 front office route 404 hook order",
         "text": "**PS 8 product route without {id} crashes before displayHeader:** when a shop sets a product route without {id} (config or an SEO module), ProductController answers an unknown rewrite with 404 in init() and then HTTP 500 in the breadcrumb (Link::getProductLink of no product) before displayHeader runs. A module that answers such URLs (redirect, 410) must do it in actionFrontControllerSetMedia (after init, before the page is built). Found in heavenbingindexnow 1.0.0."
+    },
+    {
+        "area": "integration test language mails cleanup",
+        "text": "**Language::delete() deletes mails/<iso> of every module:** a test that creates and deletes a language with a real ISO code (to test a translation) removes that language's mail templates of all modules in the shop. Keep them aside and put them back, or use a fake ISO code. Found in heavenblogtranscreator 1.0.0 (its test Fixtures keep and restore them)."
+    },
+    {
+        "area": "validator paid module classes unknown phpstan",
+        "text": "**The online validator reports every class of another (paid) module as unknown:** there is no ignore list. Use such classes only by name (strings, class_exists, call through a small adapter: the BlogModuleObjects pattern of heavenblogtranscreator), and no PHPStan stub that would tempt direct use. Found in heavenblogtranscreator 1.0.0."
+    },
+    {
+        "area": "prestablog ets blog prestashop 9 compatibility",
+        "text": "**PrestaBlog 5.3.0 and ETS Blog (ybc_blog) 4.5.2 do not run on PrestaShop 9.2:** a module that integrates with them tests those adapters on 8.1 only (the 9.2 slot without them) and says so in the README. Found in heavenblogtranscreator 1.0.0 (2026-12-03)."
     }
 ]
